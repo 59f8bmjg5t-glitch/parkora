@@ -5,8 +5,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Parkora – L'actualité de Disneyland Paris</title>
-<meta name="description" content="Parkora, média indépendant consacré à l'actualité, aux attractions et aux nouveautés de Disneyland Paris.">
+<title>Parkora – L'univers de Disneyland Paris</title>
+<meta name="description" content="Découvrez Disneyland Paris avec Parkora : attractions, spectacles, restaurants, actualités et nouveautés.">
 
 <style>
 :root {
@@ -70,22 +70,24 @@ nav a {
 
 nav a:hover { color: #75b8ed; }
 
-<div class="hero-content">
-    <span class="tag">L'UNIVERS DISNEYLAND PARIS</span>
+/* BANNIÈRE PRINCIPALE */
 
-    <h1>Entrez dans la magie.</h1>
+.hero {
+    min-height: 540px;
+    background:
+    linear-gradient(90deg, rgba(10,22,42,.72), rgba(10,22,42,.12)),
+    url("https://commons.wikimedia.org/wiki/Special:FilePath/Main_Street_Vehicles_limousine,_Disneyland_Paris,_2026.jpg?width=1800");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    padding: 70px 9%;
+    color: white;
+}
 
-    <p>
-        Actualités, attractions, spectacles et découvertes :
-        explorez Disneyland Paris autrement avec Parkora.
-    </p>
-
-    <a href="#actualites" class="primary-button">
-        Découvrir le parc →
-    </a>
-</div>
-
-.hero-content { max-width: 700px; }
+.hero-content {
+    max-width: 700px;
+}
 
 .tag {
     display: inline-block;
@@ -105,10 +107,11 @@ nav a:hover { color: #75b8ed; }
 }
 
 .hero p {
-    color: #e0e8f3;
+    color: #f0f1f2;
     font-size: 17px;
     line-height: 1.7;
     margin-bottom: 30px;
+    max-width: 620px;
 }
 
 .primary-button {
@@ -125,6 +128,8 @@ nav a:hover { color: #75b8ed; }
     background: #245f96;
     transform: translateY(-2px);
 }
+
+/* SECTIONS */
 
 .container {
     max-width: 1250px;
@@ -156,6 +161,8 @@ nav a:hover { color: #75b8ed; }
     font-weight: bold;
 }
 
+/* ACTUALITÉS */
+
 .news-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -170,7 +177,9 @@ nav a:hover { color: #75b8ed; }
     transition: .2s;
 }
 
-.news-card:hover { transform: translateY(-5px); }
+.news-card:hover {
+    transform: translateY(-5px);
+}
 
 .news-card img {
     width: 100%;
@@ -192,7 +201,9 @@ nav a:hover { color: #75b8ed; }
     color: #28679f;
 }
 
-.card-content { padding: 22px; }
+.card-content {
+    padding: 22px;
+}
 
 .category {
     color: var(--blue);
@@ -214,7 +225,11 @@ nav a:hover { color: #75b8ed; }
     line-height: 1.6;
 }
 
-.destinations { background: #ded9cf; }
+/* DESTINATION */
+
+.destinations {
+    background: #ded9cf;
+}
 
 .destination-card {
     border-radius: 12px;
@@ -256,6 +271,8 @@ nav a:hover { color: #75b8ed; }
     margin-top: 22px;
 }
 
+/* RUBRIQUES */
+
 .categories {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -271,20 +288,26 @@ nav a:hover { color: #75b8ed; }
     transition: .2s;
 }
 
-.category-card:hover { transform: translateY(-4px); }
+.category-card:hover {
+    transform: translateY(-4px);
+}
 
 .category-card .icon {
     font-size: 38px;
     margin-bottom: 16px;
 }
 
-.category-card h3 { margin-bottom: 10px; }
+.category-card h3 {
+    margin-bottom: 10px;
+}
 
 .category-card p {
     color: var(--muted);
     font-size: 13px;
     line-height: 1.6;
 }
+
+/* À PROPOS */
 
 .about {
     background: #d8dedf;
@@ -302,6 +325,8 @@ nav a:hover { color: #75b8ed; }
     color: #526174;
     line-height: 1.8;
 }
+
+/* PIED DE PAGE */
 
 footer {
     background: var(--navy);
@@ -323,13 +348,17 @@ footer p {
     line-height: 1.8;
 }
 
-footer .logo { margin-bottom: 12px; }
+footer .logo {
+    margin-bottom: 12px;
+}
 
 .footer-bottom {
     border-top: 1px solid #43536a;
     padding-top: 22px;
     text-align: center;
 }
+
+/* RESPONSIVE */
 
 @media(max-width: 850px) {
     header {
@@ -343,22 +372,41 @@ footer .logo { margin-bottom: 12px; }
         gap: 16px;
     }
 
-    .news-grid { grid-template-columns: repeat(2, 1fr); }
-    .categories { grid-template-columns: repeat(2, 1fr); }
-    .destination-card { grid-template-columns: 1fr; }
+    .news-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .categories {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .destination-card {
+        grid-template-columns: 1fr;
+    }
 }
 
 @media(max-width: 550px) {
-    .news-grid { grid-template-columns: 1fr; }
-    .hero { min-height: 430px; padding: 55px 7%; }
-    .categories { grid-template-columns: 1fr 1fr; }
+    .news-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        min-height: 430px;
+        padding: 55px 7%;
+    }
+
+    .categories {
+        grid-template-columns: 1fr 1fr;
+    }
 
     .section-heading {
         align-items: start;
         flex-direction: column;
     }
 
-    .destination-content { padding: 28px; }
+    .destination-content {
+        padding: 28px;
+    }
 }
 </style>
 </head>
@@ -381,18 +429,21 @@ footer .logo { margin-bottom: 12px; }
 
 <section class="hero">
     <div class="hero-content">
-        <span class="tag">LE MÉDIA DES PARCS À THÈMES</span>
 
-        <h1>Disneyland Paris, au cœur de l'actualité.</h1>
+        <span class="tag">VOTRE ESCAPADE À DISNEYLAND PARIS</span>
+
+        <h1>Un monde de magie à portée de rêve.</h1>
 
         <p>
-            Actualités, attractions, spectacles, restaurants et nouveautés :
-            plongez dans l'univers de Disneyland Paris avec Parkora.
+            Partez à la découverte des attractions, des spectacles,
+            des restaurants et des nouveautés qui font vivre
+            Disneyland Paris.
         </p>
 
         <a href="#actualites" class="primary-button">
-            Découvrir Parkora →
+            Explorer Disneyland Paris →
         </a>
+
     </div>
 </section>
 
@@ -420,7 +471,10 @@ footer .logo { margin-bottom: 12px; }
             <div class="card-content">
                 <span class="category">Destination</span>
                 <h3>Bienvenue à Disneyland Paris</h3>
-                <p>Découvrez notre destination inaugurale et les différents univers du resort parisien.</p>
+                <p>
+                    Découvrez notre destination inaugurale et les différents
+                    univers du resort parisien.
+                </p>
             </div>
         </article>
 
@@ -436,7 +490,10 @@ footer .logo { margin-bottom: 12px; }
             <div class="card-content">
                 <span class="category">Découverte</span>
                 <h3>Le château de la Belle au Bois Dormant</h3>
-                <p>Emblème de Disneyland Paris, découvrez le château qui domine le parc Disneyland.</p>
+                <p>
+                    Emblème de Disneyland Paris, découvrez le château
+                    qui domine le parc Disneyland.
+                </p>
             </div>
         </article>
 
@@ -453,7 +510,10 @@ footer .logo { margin-bottom: 12px; }
             <div class="card-content">
                 <span class="category">Spectacles</span>
                 <h3>La magie des parades</h3>
-                <p>Découvrez Disney Stars on Parade et les spectacles qui font vivre le parc tout au long de l'année.</p>
+                <p>
+                    Découvrez Disney Stars on Parade et les spectacles
+                    qui font vivre le parc tout au long de l'année.
+                </p>
             </div>
         </article>
 
@@ -471,6 +531,7 @@ footer .logo { margin-bottom: 12px; }
         </div>
 
         <div class="destination-card">
+
             <img
                 src="./Image%20ChatGPT%2030%20nov.%202026,%2021_56_21.jpg"
                 alt="Château de la Belle au Bois Dormant à Disneyland Paris">
@@ -478,15 +539,19 @@ footer .logo { margin-bottom: 12px; }
             <div class="destination-content">
                 <span class="category">DESTINATION À L'HONNEUR</span>
                 <h3>Disneyland Paris</h3>
+
                 <p>
                     Attractions, hôtels, restaurants, spectacles,
                     actualités et informations pratiques :
                     explorez les différentes facettes du resort.
                 </p>
-                <a href="#rubriques" class="primary-button">Explorer le resort →</a>
-            </div>
-        </div>
 
+                <a href="#rubriques" class="primary-button">
+                    Explorer le resort →
+                </a>
+            </div>
+
+        </div>
     </div>
 </section>
 
@@ -555,6 +620,7 @@ footer .logo { margin-bottom: 12px; }
 <section class="about" id="apropos">
     <div class="container">
         <h2>Bienvenue chez Parkora</h2>
+
         <p>
             Parkora est un média indépendant consacré à l'univers
             des parcs à thèmes. Notre aventure commence avec
@@ -570,6 +636,7 @@ footer .logo { margin-bottom: 12px; }
 
 <footer>
     <div class="footer-content">
+
         <div>
             <div class="logo">PARK<span>ORA</span></div>
             <p>Le monde des parcs à thèmes, au cœur de l'actualité.</p>
@@ -582,6 +649,7 @@ footer .logo { margin-bottom: 12px; }
             <p><a href="#destinations">Disneyland Paris</a></p>
             <p><a href="#rubriques">Rubriques</a></p>
         </div>
+
     </div>
 
     <div class="footer-bottom">
@@ -595,3 +663,4 @@ footer .logo { margin-bottom: 12px; }
 
 </body>
 </html>
+
