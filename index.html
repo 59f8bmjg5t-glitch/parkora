@@ -10,11 +10,12 @@
 
 <style>
 :root {
-    --navy: #101c32;
-    --blue: #287bd0;
-    --light: #f3f6fa;
-    --text: #17243b;
-    --muted: #718096;
+    --navy: #18283c;
+    --blue: #3478b9;
+    --light: #e8e4dc;
+    --card: #f4f0e8;
+    --text: #263449;
+    --muted: #647184;
 }
 
 * {
@@ -31,7 +32,10 @@ body {
     color: var(--text);
 }
 
-a { text-decoration: none; color: inherit; }
+a {
+    text-decoration: none;
+    color: inherit;
+}
 
 header {
     background: var(--navy);
@@ -50,7 +54,7 @@ header {
     letter-spacing: 2px;
 }
 
-.logo span { color: #55aaff; }
+.logo span { color: #75b8ed; }
 
 nav {
     display: flex;
@@ -64,7 +68,7 @@ nav a {
     transition: .2s;
 }
 
-nav a:hover { color: #55aaff; }
+nav a:hover { color: #75b8ed; }
 
 .hero {
     min-height: 540px;
@@ -116,7 +120,7 @@ nav a:hover { color: #55aaff; }
 }
 
 .primary-button:hover {
-    background: #1762ae;
+    background: #245f96;
     transform: translateY(-2px);
 }
 
@@ -157,7 +161,7 @@ nav a:hover { color: #55aaff; }
 }
 
 .news-card {
-    background: white;
+    background: var(--card);
     border-radius: 10px;
     overflow: hidden;
     box-shadow: 0 5px 20px rgba(20,40,70,.06);
@@ -174,16 +178,16 @@ nav a:hover { color: #55aaff; }
 }
 
 .photo-credit {
-    background: #f8fafc;
+    background: #ebe7df;
     padding: 9px 14px;
     font-size: 11px;
-    color: #64748b;
+    color: #647184;
     line-height: 1.5;
 }
 
 .photo-credit a {
     text-decoration: underline;
-    color: #287bd0;
+    color: #28679f;
 }
 
 .card-content { padding: 22px; }
@@ -208,12 +212,12 @@ nav a:hover { color: #55aaff; }
     line-height: 1.6;
 }
 
-.destinations { background: white; }
+.destinations { background: #ded9cf; }
 
 .destination-card {
     border-radius: 12px;
     overflow: hidden;
-    background: #101c32;
+    background: var(--navy);
     display: grid;
     grid-template-columns: 1.1fr 1fr;
     min-height: 350px;
@@ -257,7 +261,7 @@ nav a:hover { color: #55aaff; }
 }
 
 .category-card {
-    background: white;
+    background: var(--card);
     padding: 30px 20px;
     border-radius: 10px;
     text-align: center;
@@ -281,7 +285,7 @@ nav a:hover { color: #55aaff; }
 }
 
 .about {
-    background: #e8eff8;
+    background: #d8dedf;
     text-align: center;
 }
 
@@ -293,7 +297,7 @@ nav a:hover { color: #55aaff; }
 .about p {
     max-width: 750px;
     margin: auto;
-    color: #58677c;
+    color: #526174;
     line-height: 1.8;
 }
 
@@ -312,7 +316,7 @@ footer {
 }
 
 footer p {
-    color: #aab9ce;
+    color: #c0ccda;
     font-size: 13px;
     line-height: 1.8;
 }
@@ -320,7 +324,7 @@ footer p {
 footer .logo { margin-bottom: 12px; }
 
 .footer-bottom {
-    border-top: 1px solid #34445c;
+    border-top: 1px solid #43536a;
     padding-top: 22px;
     text-align: center;
 }
@@ -405,10 +409,12 @@ footer .logo { margin-bottom: 12px; }
             <img
                 src="https://commons.wikimedia.org/wiki/Special:FilePath/Disneyland,_Paris.jpg?width=900"
                 alt="Entrée de Disneyland Paris">
+
             <div class="photo-credit">
                 Photo : Zoikopax · CC0 ·
                 <a href="https://commons.wikimedia.org/wiki/File:Disneyland,_Paris.jpg" target="_blank" rel="noopener">Source et licence</a>
             </div>
+
             <div class="card-content">
                 <span class="category">Destination</span>
                 <h3>Bienvenue à Disneyland Paris</h3>
@@ -420,9 +426,11 @@ footer .logo { margin-bottom: 12px; }
             <img
                 src="./Image%20ChatGPT%2030%20nov.%202026,%2021_56_21.jpg"
                 alt="Château de la Belle au Bois Dormant à Disneyland Paris">
+
             <div class="photo-credit">
-                Photo personnelle · Propriétaire : Parkora
+                Photo personnelle · Photo prise par Parkora
             </div>
+
             <div class="card-content">
                 <span class="category">Découverte</span>
                 <h3>Le château de la Belle au Bois Dormant</h3>
@@ -432,16 +440,18 @@ footer .logo { margin-bottom: 12px; }
 
         <article class="news-card">
             <img
-                src="https://commons.wikimedia.org/wiki/Special:FilePath/Visitors_waiting_for_the_parade,_Disneyland_Paris,_2026.jpg?width=900"
-                alt="Visiteurs attendant une parade à Disneyland Paris">
+                src="./photo%20parade%20dsop.png"
+                alt="Disney Stars on Parade à Disneyland Paris">
+
             <div class="photo-credit">
                 Photo : DimiTalen · CC0 ·
-                <a href="https://commons.wikimedia.org/wiki/File:Visitors_waiting_for_the_parade,_Disneyland_Paris,_2026.jpg" target="_blank" rel="noopener">Source et licence</a>
+                <a href="https://commons.wikimedia.org/wiki/File:Pinocchio_in_the_Disney_Stars_on_the_Parade,_Disneyland_Paris,_2026.jpg" target="_blank" rel="noopener">Source et licence</a>
             </div>
+
             <div class="card-content">
                 <span class="category">Spectacles</span>
                 <h3>La magie des parades</h3>
-                <p>Les parades et spectacles font partie des grands rendez-vous du parc.</p>
+                <p>Découvrez Disney Stars on Parade et les spectacles qui font vivre le parc tout au long de l'année.</p>
             </div>
         </article>
 
