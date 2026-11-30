@@ -2,273 +2,571 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Parkora, votre média indépendant consacré aux parcs à thèmes et à leurs actualités.">
-    <title>Parkora – Le monde des parcs à thèmes</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<title>Parkora – L'actualité des parcs à thèmes</title>
+<meta name="description" content="Parkora, votre média indépendant dédié aux actualités, attractions et nouveautés des parcs à thèmes.">
 
-        body {
-            font-family: Arial, sans-serif;
-            background: #f5f7fb;
-            color: #17243b;
-        }
+<style>
+:root {
+    --navy: #101c32;
+    --blue: #287bd0;
+    --light: #f3f6fa;
+    --text: #17243b;
+    --muted: #718096;
+}
 
-        header {
-            background: #101c32;
-            color: white;
-            padding: 22px 8%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        .logo {
-            font-size: 29px;
-            font-weight: 800;
-            letter-spacing: 2px;
-        }
+html {
+    scroll-behavior: smooth;
+}
 
-        .logo span {
-            color: #55aaff;
-        }
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--light);
+    color: var(--text);
+}
 
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin-left: 25px;
-            font-size: 14px;
-        }
+a {
+    text-decoration: none;
+    color: inherit;
+}
 
-        nav a:hover {
-            color: #55aaff;
-        }
+header {
+    background: var(--navy);
+    color: white;
+    padding: 0 7%;
+    min-height: 82px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
 
-        .hero {
-            background: linear-gradient(120deg, #101c32, #214b78);
-            color: white;
-            padding: 110px 8%;
-            text-align: center;
-        }
+.logo {
+    font-size: 30px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
 
-        .hero p {
-            color: #b9cce3;
-            margin-bottom: 20px;
-            letter-spacing: 3px;
-            font-size: 12px;
-        }
+.logo span {
+    color: #55aaff;
+}
 
-        .hero h1 {
-            font-size: 48px;
-            margin-bottom: 20px;
-        }
+nav {
+    display: flex;
+    gap: 27px;
+    align-items: center;
+}
 
-        .hero h1 span {
-            color: #55aaff;
-        }
+nav a {
+    font-size: 14px;
+    color: #e2eaf5;
+    transition: .2s;
+}
 
-        .hero h2 {
-            font-size: 18px;
-            font-weight: normal;
-            color: #dce8f5;
-            margin-bottom: 35px;
-        }
+nav a:hover {
+    color: #55aaff;
+}
 
-        .hero a {
-            display: inline-block;
-            background: #368fe0;
-            color: white;
-            text-decoration: none;
-            padding: 15px 28px;
-            border-radius: 6px;
-            font-weight: bold;
-        }
+.hero {
+    min-height: 490px;
+    background:
+    linear-gradient(90deg, rgba(10,22,42,.92), rgba(10,22,42,.35)),
+    url("https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=1800&q=85");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    padding: 70px 9%;
+    color: white;
+}
 
-        .section {
-            padding: 65px 8%;
-        }
+.hero-content {
+    max-width: 700px;
+}
 
-        .section h2 {
-            font-size: 28px;
-            margin-bottom: 12px;
-        }
+.tag {
+    display: inline-block;
+    background: var(--blue);
+    padding: 8px 13px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 22px;
+}
 
-        .section-intro {
-            color: #68768a;
-            margin-bottom: 30px;
-        }
+.hero h1 {
+    font-size: clamp(36px, 5vw, 58px);
+    line-height: 1.12;
+    margin-bottom: 20px;
+}
 
-        .cards {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 22px;
-        }
+.hero p {
+    color: #e0e8f3;
+    font-size: 17px;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
 
-        .card {
-            background: white;
-            padding: 28px;
-            border-radius: 12px;
-            box-shadow: 0 4px 18px #17243b0c;
-            border: 1px solid #e8edf4;
-        }
+.primary-button {
+    display: inline-block;
+    background: var(--blue);
+    padding: 15px 24px;
+    color: white;
+    font-weight: bold;
+    border-radius: 5px;
+    transition: .2s;
+}
 
-        .card .icon {
-            font-size: 30px;
-            margin-bottom: 15px;
-        }
+.primary-button:hover {
+    background: #1762ae;
+    transform: translateY(-2px);
+}
 
-        .card h3 {
-            margin-bottom: 10px;
-        }
+.container {
+    max-width: 1250px;
+    margin: auto;
+    padding: 65px 25px;
+}
 
-        .card p {
-            color: #68768a;
-            line-height: 1.6;
-            font-size: 14px;
-        }
+.section-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 28px;
+}
 
-        .about {
-            background: white;
-            text-align: center;
-        }
+.section-heading h2 {
+    font-size: 29px;
+    margin-bottom: 8px;
+}
 
-        .about p {
-            max-width: 700px;
-            margin: 15px auto 0;
-            color: #68768a;
-            line-height: 1.8;
-        }
+.section-heading p {
+    color: var(--muted);
+    font-size: 14px;
+}
 
-        footer {
-            background: #101c32;
-            color: #b9cce3;
-            text-align: center;
-            padding: 30px;
-            font-size: 13px;
-        }
+.section-heading a {
+    color: var(--blue);
+    font-size: 14px;
+    font-weight: bold;
+}
 
-        @media (max-width: 700px) {
-            header {
-                flex-direction: column;
-                gap: 20px;
-            }
+.news-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
 
-            nav {
-                display: flex;
-                flex-wrap: wrap;
-                justify-content: center;
-                gap: 15px;
-            }
+.news-card {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(20,40,70,.06);
+    transition: .2s;
+}
 
-            nav a {
-                margin: 0;
-            }
+.news-card:hover {
+    transform: translateY(-5px);
+}
 
-            .hero h1 {
-                font-size: 34px;
-            }
+.news-card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+}
 
-            .hero {
-                padding: 75px 6%;
-            }
-        }
-    </style>
+.card-content {
+    padding: 22px;
+}
+
+.category {
+    color: var(--blue);
+    font-size: 11px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.news-card h3 {
+    font-size: 19px;
+    line-height: 1.4;
+    margin: 12px 0;
+}
+
+.news-card p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.destinations {
+    background: white;
+}
+
+.destination-card {
+    min-height: 280px;
+    border-radius: 12px;
+    overflow: hidden;
+    background:
+    linear-gradient(0deg, rgba(10,20,40,.9), rgba(10,20,40,.05)),
+    url("https://images.unsplash.com/photo-1597466599360-3b9775841aec?auto=format&fit=crop&w=1200&q=85");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: end;
+    padding: 30px;
+    color: white;
+}
+
+.destination-card h3 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.destination-card p {
+    color: #e4eaf3;
+    font-size: 14px;
+    line-height: 1.6;
+    max-width: 600px;
+}
+
+.destination-card .primary-button {
+    align-self: flex-start;
+    margin-top: 20px;
+}
+
+.categories {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.category-card {
+    background: white;
+    padding: 30px 20px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(20,40,70,.05);
+    transition: .2s;
+}
+
+.category-card:hover {
+    transform: translateY(-4px);
+}
+
+.category-card .icon {
+    font-size: 38px;
+    margin-bottom: 16px;
+}
+
+.category-card h3 {
+    margin-bottom: 10px;
+}
+
+.category-card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.about {
+    background: #e8eff8;
+    text-align: center;
+}
+
+.about h2 {
+    font-size: 30px;
+    margin-bottom: 18px;
+}
+
+.about p {
+    max-width: 750px;
+    margin: auto;
+    color: #58677c;
+    line-height: 1.8;
+}
+
+footer {
+    background: var(--navy);
+    color: white;
+    padding: 45px 7%;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+footer p {
+    color: #aab9ce;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+footer .logo {
+    margin-bottom: 12px;
+}
+
+.footer-bottom {
+    border-top: 1px solid #34445c;
+    padding-top: 22px;
+    text-align: center;
+}
+
+@media(max-width: 850px) {
+    header {
+        flex-direction: column;
+        padding: 22px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 16px;
+    }
+
+    .news-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .categories {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 550px) {
+    .news-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        min-height: 420px;
+        padding: 55px 7%;
+    }
+
+    .categories {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .section-heading {
+        align-items: start;
+        flex-direction: column;
+    }
+}
+</style>
 </head>
 
 <body>
 
 <header>
-    <div class="logo">PARK<span>ORA</span></div>
+    <a href="index.html" class="logo">PARK<span>ORA</span></a>
 
     <nav>
         <a href="index.html">Accueil</a>
         <a href="#actualites">Actualités</a>
         <a href="#destinations">Destinations</a>
+        <a href="#rubriques">Rubriques</a>
         <a href="#apropos">À propos</a>
     </nav>
 </header>
 
 <main>
 
-    <section class="hero">
-        <p>THE WORLD OF THEME PARKS</p>
+<section class="hero">
+    <div class="hero-content">
+        <span class="tag">LE MÉDIA DES PARCS À THÈMES</span>
 
-        <h1>Bienvenue dans l'univers <span>Parkora</span></h1>
+        <h1>Le monde des parcs à thèmes, au cœur de l'actualité.</h1>
 
-        <h2>Explorez, découvrez et vivez le monde des parcs à thèmes.</h2>
-
-        <a href="#destinations">Découvrir nos destinations</a>
-    </section>
-
-    <section class="section" id="actualites">
-        <h2>Les actualités</h2>
-        <p class="section-intro">
-            Retrouvez prochainement toutes les nouveautés des parcs.
+        <p>
+            Actualités, découvertes, attractions et nouveautés :
+            retrouvez toute l'information des parcs à thèmes sur Parkora.
         </p>
 
-        <div class="cards">
-            <article class="card">
-                <div class="icon">📰</div>
-                <h3>Actualités</h3>
-                <p>Les dernières annonces et informations du monde des parcs.</p>
-            </article>
+        <a href="#destinations" class="primary-button">
+            Explorer nos destinations →
+        </a>
+    </div>
+</section>
 
-            <article class="card">
-                <div class="icon">🎢</div>
-                <h3>Nouveautés</h3>
-                <p>Découvrez les attractions, projets et nouveautés à venir.</p>
-            </article>
+<section class="container" id="actualites">
 
-            <article class="card">
-                <div class="icon">📅</div>
-                <h3>Événements</h3>
-                <p>Les saisons, spectacles et événements à ne pas manquer.</p>
-            </article>
+    <div class="section-heading">
+        <div>
+            <h2>À la une</h2>
+            <p>Les informations et nouveautés à retrouver sur Parkora.</p>
         </div>
-    </section>
+        <a href="#destinations">Découvrir →</a>
+    </div>
 
-    <section class="section" id="destinations">
-        <h2>Nos destinations</h2>
-        <p class="section-intro">
-            Notre aventure commence en France.
-        </p>
+    <div class="news-grid">
 
-        <div class="cards">
-            <article class="card">
-                <div class="icon">🏰</div>
-                <h3>Disneyland Paris</h3>
-                <p>Notre première destination : actualités, attractions, hôtels et restaurants.</p>
-            </article>
+        <article class="news-card">
+            <img src="https://images.unsplash.com/photo-1597466599360-3b9775841aec?auto=format&fit=crop&w=900&q=85" alt="Château de parc à thème">
+            <div class="card-content">
+                <span class="category">Destination</span>
+                <h3>Disneyland Paris : notre première destination</h3>
+                <p>Découvrez notre premier grand dossier consacré au resort parisien.</p>
+            </div>
+        </article>
 
-            <article class="card">
-                <div class="icon">🌍</div>
-                <h3>D'autres destinations</h3>
-                <p>De nouveaux parcs viendront enrichir Parkora au fil du temps.</p>
-            </article>
+        <article class="news-card">
+            <img src="https://images.unsplash.com/photo-1513883049090-d0b7439799bf?auto=format&fit=crop&w=900&q=85" alt="Grande roue">
+            <div class="card-content">
+                <span class="category">Découverte</span>
+                <h3>Les attractions au cœur de l'expérience</h3>
+                <p>Des attractions familiales aux grandes sensations, explorez les univers des parcs.</p>
+            </div>
+        </article>
+
+        <article class="news-card">
+            <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=900&q=85" alt="Événement festif">
+            <div class="card-content">
+                <span class="category">Événements</span>
+                <h3>Les saisons et événements des parcs</h3>
+                <p>Halloween, Noël, spectacles et événements spéciaux : préparez vos visites.</p>
+            </div>
+        </article>
+
+    </div>
+</section>
+
+<section class="destinations" id="destinations">
+    <div class="container">
+
+        <div class="section-heading">
+            <div>
+                <h2>Notre première destination</h2>
+                <p>Parkora commence son aventure en France.</p>
+            </div>
         </div>
-    </section>
 
-    <section class="section about" id="apropos">
-        <h2>À propos de Parkora</h2>
+        <div class="destination-card">
+            <span class="category">DESTINATION À L'HONNEUR</span>
+            <h3>Disneyland Paris</h3>
+            <p>
+                Attractions, hôtels, restaurants, spectacles,
+                actualités et informations pratiques :
+                plongez dans l'univers du resort parisien.
+            </p>
+            <a href="#rubriques" class="primary-button">Explorer le resort →</a>
+        </div>
+
+    </div>
+</section>
+
+<section class="container" id="rubriques">
+
+    <div class="section-heading">
+        <div>
+            <h2>Explorez nos rubriques</h2>
+            <p>Toutes les facettes des parcs à thèmes.</p>
+        </div>
+    </div>
+
+    <div class="categories">
+
+        <article class="category-card">
+            <div class="icon">🎢</div>
+            <h3>Attractions</h3>
+            <p>Descriptions, expériences et informations pratiques.</p>
+        </article>
+
+        <article class="category-card">
+            <div class="icon">🍽️</div>
+            <h3>Restaurants</h3>
+            <p>Restaurants, menus et expériences culinaires.</p>
+        </article>
+
+        <article class="category-card">
+            <div class="icon">🏨</div>
+            <h3>Hôtels</h3>
+            <p>Hébergements, services et séjours.</p>
+        </article>
+
+        <article class="category-card">
+            <div class="icon">🎆</div>
+            <h3>Spectacles</h3>
+            <p>Parades, spectacles et divertissements.</p>
+        </article>
+
+        <article class="category-card">
+            <div class="icon">📰</div>
+            <h3>Actualités</h3>
+            <p>Les dernières informations des parcs.</p>
+        </article>
+
+        <article class="category-card">
+            <div class="icon">📅</div>
+            <h3>Calendrier</h3>
+            <p>Événements, saisons et temps forts.</p>
+        </article>
+
+        <article class="category-card">
+            <div class="icon">🛍️</div>
+            <h3>Boutiques</h3>
+            <p>Shopping et produits disponibles dans les parcs.</p>
+        </article>
+
+        <article class="category-card">
+            <div class="icon">📖</div>
+            <h3>Guides</h3>
+            <p>Conseils et informations pour préparer vos visites.</p>
+        </article>
+
+    </div>
+</section>
+
+<section class="about" id="apropos">
+    <div class="container">
+        <h2>Bienvenue chez Parkora</h2>
         <p>
             Parkora est un média indépendant consacré à l'univers
-            des parcs à thèmes. Notre objectif est de partager
-            des actualités, des informations et des guides pour
-            tous les passionnés.
+            des parcs à thèmes. Notre ambition est de partager
+            des actualités, des informations, des découvertes
+            et des guides avec tous les passionnés.
+            Notre aventure commence avec Disneyland Paris,
+            avant de s'ouvrir progressivement à d'autres destinations.
         </p>
-    </section>
+    </div>
+</section>
 
 </main>
 
 <footer>
-    <p>© 2026 Parkora – Média indépendant sur les parcs à thèmes.</p>
-    <p>Parkora n'est affilié à aucun exploitant de parc.</p>
+    <div class="footer-content">
+        <div>
+            <div class="logo">PARK<span>ORA</span></div>
+            <p>Le monde des parcs à thèmes, au cœur de l'actualité.</p>
+        </div>
+
+        <div>
+            <p><strong>Navigation</strong></p>
+            <p><a href="index.html">Accueil</a></p>
+            <p><a href="#actualites">Actualités</a></p>
+            <p><a href="#destinations">Destinations</a></p>
+            <p><a href="#rubriques">Rubriques</a></p>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 Parkora – Tous droits réservés.</p>
+        <p>Parkora est un média indépendant et n'est affilié à aucun exploitant de parc.</p>
+    </div>
 </footer>
 
 </body>
