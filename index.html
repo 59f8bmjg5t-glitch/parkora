@@ -5,8 +5,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Parkora – L'actualité des parcs à thèmes</title>
-<meta name="description" content="Parkora, votre média indépendant dédié aux actualités, attractions et nouveautés des parcs à thèmes.">
+<title>Parkora – L'actualité de Disneyland Paris</title>
+<meta name="description" content="Parkora, média indépendant consacré à l'actualité, aux attractions et aux nouveautés de Disneyland Paris.">
 
 <style>
 :root {
@@ -23,9 +23,7 @@
     box-sizing: border-box;
 }
 
-html {
-    scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
     font-family: Arial, Helvetica, sans-serif;
@@ -33,10 +31,7 @@ body {
     color: var(--text);
 }
 
-a {
-    text-decoration: none;
-    color: inherit;
-}
+a { text-decoration: none; color: inherit; }
 
 header {
     background: var(--navy);
@@ -55,9 +50,7 @@ header {
     letter-spacing: 2px;
 }
 
-.logo span {
-    color: #55aaff;
-}
+.logo span { color: #55aaff; }
 
 nav {
     display: flex;
@@ -71,15 +64,13 @@ nav a {
     transition: .2s;
 }
 
-nav a:hover {
-    color: #55aaff;
-}
+nav a:hover { color: #55aaff; }
 
 .hero {
-    min-height: 490px;
+    min-height: 540px;
     background:
-    linear-gradient(90deg, rgba(10,22,42,.92), rgba(10,22,42,.35)),
-    url("https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=1800&q=85");
+    linear-gradient(90deg, rgba(10,22,42,.92), rgba(10,22,42,.25)),
+    url("https://commons.wikimedia.org/wiki/Special:FilePath/Main_Street_Vehicles_limousine,_Disneyland_Paris,_2026.jpg?width=1800");
     background-size: cover;
     background-position: center;
     display: flex;
@@ -88,9 +79,7 @@ nav a:hover {
     color: white;
 }
 
-.hero-content {
-    max-width: 700px;
-}
+.hero-content { max-width: 700px; }
 
 .tag {
     display: inline-block;
@@ -104,7 +93,7 @@ nav a:hover {
 }
 
 .hero h1 {
-    font-size: clamp(36px, 5vw, 58px);
+    font-size: clamp(36px, 5vw, 60px);
     line-height: 1.12;
     margin-bottom: 20px;
 }
@@ -175,19 +164,29 @@ nav a:hover {
     transition: .2s;
 }
 
-.news-card:hover {
-    transform: translateY(-5px);
-}
+.news-card:hover { transform: translateY(-5px); }
 
 .news-card img {
     width: 100%;
-    height: 210px;
+    height: 230px;
     object-fit: cover;
+    display: block;
 }
 
-.card-content {
-    padding: 22px;
+.photo-credit {
+    background: #f8fafc;
+    padding: 9px 14px;
+    font-size: 11px;
+    color: #64748b;
+    line-height: 1.5;
 }
+
+.photo-credit a {
+    text-decoration: underline;
+    color: #287bd0;
+}
+
+.card-content { padding: 22px; }
 
 .category {
     color: var(--blue);
@@ -209,41 +208,46 @@ nav a:hover {
     line-height: 1.6;
 }
 
-.destinations {
-    background: white;
-}
+.destinations { background: white; }
 
 .destination-card {
-    min-height: 280px;
     border-radius: 12px;
     overflow: hidden;
-    background:
-    linear-gradient(0deg, rgba(10,20,40,.9), rgba(10,20,40,.05)),
-    url("https://images.unsplash.com/photo-1597466599360-3b9775841aec?auto=format&fit=crop&w=1200&q=85");
-    background-size: cover;
-    background-position: center;
+    background: #101c32;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    min-height: 350px;
+}
+
+.destination-card img {
+    width: 100%;
+    height: 100%;
+    min-height: 350px;
+    object-fit: cover;
+}
+
+.destination-content {
+    padding: 40px;
     display: flex;
     flex-direction: column;
-    justify-content: end;
-    padding: 30px;
+    justify-content: center;
     color: white;
 }
 
-.destination-card h3 {
-    font-size: 28px;
-    margin-bottom: 10px;
+.destination-content h3 {
+    font-size: 32px;
+    margin: 15px 0;
 }
 
-.destination-card p {
-    color: #e4eaf3;
+.destination-content p {
+    color: #d6e0ed;
     font-size: 14px;
-    line-height: 1.6;
-    max-width: 600px;
+    line-height: 1.8;
 }
 
-.destination-card .primary-button {
+.destination-content .primary-button {
     align-self: flex-start;
-    margin-top: 20px;
+    margin-top: 22px;
 }
 
 .categories {
@@ -261,18 +265,14 @@ nav a:hover {
     transition: .2s;
 }
 
-.category-card:hover {
-    transform: translateY(-4px);
-}
+.category-card:hover { transform: translateY(-4px); }
 
 .category-card .icon {
     font-size: 38px;
     margin-bottom: 16px;
 }
 
-.category-card h3 {
-    margin-bottom: 10px;
-}
+.category-card h3 { margin-bottom: 10px; }
 
 .category-card p {
     color: var(--muted);
@@ -317,9 +317,7 @@ footer p {
     line-height: 1.8;
 }
 
-footer .logo {
-    margin-bottom: 12px;
-}
+footer .logo { margin-bottom: 12px; }
 
 .footer-bottom {
     border-top: 1px solid #34445c;
@@ -339,33 +337,22 @@ footer .logo {
         gap: 16px;
     }
 
-    .news-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .categories {
-        grid-template-columns: repeat(2, 1fr);
-    }
+    .news-grid { grid-template-columns: repeat(2, 1fr); }
+    .categories { grid-template-columns: repeat(2, 1fr); }
+    .destination-card { grid-template-columns: 1fr; }
 }
 
 @media(max-width: 550px) {
-    .news-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .hero {
-        min-height: 420px;
-        padding: 55px 7%;
-    }
-
-    .categories {
-        grid-template-columns: 1fr 1fr;
-    }
+    .news-grid { grid-template-columns: 1fr; }
+    .hero { min-height: 430px; padding: 55px 7%; }
+    .categories { grid-template-columns: 1fr 1fr; }
 
     .section-heading {
         align-items: start;
         flex-direction: column;
     }
+
+    .destination-content { padding: 28px; }
 }
 </style>
 </head>
@@ -378,7 +365,7 @@ footer .logo {
     <nav>
         <a href="index.html">Accueil</a>
         <a href="#actualites">Actualités</a>
-        <a href="#destinations">Destinations</a>
+        <a href="#destinations">Disneyland Paris</a>
         <a href="#rubriques">Rubriques</a>
         <a href="#apropos">À propos</a>
     </nav>
@@ -390,15 +377,15 @@ footer .logo {
     <div class="hero-content">
         <span class="tag">LE MÉDIA DES PARCS À THÈMES</span>
 
-        <h1>Le monde des parcs à thèmes, au cœur de l'actualité.</h1>
+        <h1>Disneyland Paris, au cœur de l'actualité.</h1>
 
         <p>
-            Actualités, découvertes, attractions et nouveautés :
-            retrouvez toute l'information des parcs à thèmes sur Parkora.
+            Actualités, attractions, spectacles, restaurants et nouveautés :
+            plongez dans l'univers de Disneyland Paris avec Parkora.
         </p>
 
-        <a href="#destinations" class="primary-button">
-            Explorer nos destinations →
+        <a href="#actualites" class="primary-button">
+            Découvrir Parkora →
         </a>
     </div>
 </section>
@@ -408,37 +395,54 @@ footer .logo {
     <div class="section-heading">
         <div>
             <h2>À la une</h2>
-            <p>Les informations et nouveautés à retrouver sur Parkora.</p>
+            <p>Les premières découvertes de l'univers Disneyland Paris.</p>
         </div>
-        <a href="#destinations">Découvrir →</a>
     </div>
 
     <div class="news-grid">
 
         <article class="news-card">
-            <img src="https://images.unsplash.com/photo-1597466599360-3b9775841aec?auto=format&fit=crop&w=900&q=85" alt="Château de parc à thème">
+            <img
+                src="https://commons.wikimedia.org/wiki/Special:FilePath/Disneyland,_Paris.jpg?width=900"
+                alt="Entrée de Disneyland Paris">
+            <div class="photo-credit">
+                Photo : Zoikopax · CC0 ·
+                <a href="https://commons.wikimedia.org/wiki/File:Disneyland,_Paris.jpg" target="_blank">Source et licence</a>
+            </div>
             <div class="card-content">
                 <span class="category">Destination</span>
-                <h3>Disneyland Paris : notre première destination</h3>
-                <p>Découvrez notre premier grand dossier consacré au resort parisien.</p>
+                <h3>Bienvenue à Disneyland Paris</h3>
+                <p>Découvrez notre destination inaugurale et les différents univers du resort parisien.</p>
             </div>
         </article>
 
         <article class="news-card">
-            <img src="https://images.unsplash.com/photo-1513883049090-d0b7439799bf?auto=format&fit=crop&w=900&q=85" alt="Grande roue">
+            <img
+                src="https://commons.wikimedia.org/wiki/Special:FilePath/Disneyland_Castle_and_sky.jpg?width=900"
+                alt="Château de Disneyland Paris">
+            <div class="photo-credit">
+                Photo : Nice M Nshuti · CC BY-SA 4.0 ·
+                <a href="https://commons.wikimedia.org/wiki/File:Disneyland_Castle_and_sky.jpg" target="_blank">Source et licence</a>
+            </div>
             <div class="card-content">
                 <span class="category">Découverte</span>
-                <h3>Les attractions au cœur de l'expérience</h3>
-                <p>Des attractions familiales aux grandes sensations, explorez les univers des parcs.</p>
+                <h3>Le château au centre du parc</h3>
+                <p>Un symbole incontournable de l'expérience Disneyland Paris.</p>
             </div>
         </article>
 
         <article class="news-card">
-            <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=900&q=85" alt="Événement festif">
+            <img
+                src="https://commons.wikimedia.org/wiki/Special:FilePath/Visitors_waiting_for_the_parade,_Disneyland_Paris,_2026.jpg?width=900"
+                alt="Visiteurs attendant une parade à Disneyland Paris">
+            <div class="photo-credit">
+                Photo : DimiTalen · CC0 ·
+                <a href="https://commons.wikimedia.org/wiki/File:Visitors_waiting_for_the_parade,_Disneyland_Paris,_2026.jpg" target="_blank">Source et licence</a>
+            </div>
             <div class="card-content">
-                <span class="category">Événements</span>
-                <h3>Les saisons et événements des parcs</h3>
-                <p>Halloween, Noël, spectacles et événements spéciaux : préparez vos visites.</p>
+                <span class="category">Spectacles</span>
+                <h3>La magie des parades</h3>
+                <p>Les parades et spectacles font partie des grands rendez-vous du parc.</p>
             </div>
         </article>
 
@@ -450,20 +454,26 @@ footer .logo {
 
         <div class="section-heading">
             <div>
-                <h2>Notre première destination</h2>
-                <p>Parkora commence son aventure en France.</p>
+                <h2>Notre destination à l'honneur</h2>
+                <p>Parkora commence son aventure à Disneyland Paris.</p>
             </div>
         </div>
 
         <div class="destination-card">
-            <span class="category">DESTINATION À L'HONNEUR</span>
-            <h3>Disneyland Paris</h3>
-            <p>
-                Attractions, hôtels, restaurants, spectacles,
-                actualités et informations pratiques :
-                plongez dans l'univers du resort parisien.
-            </p>
-            <a href="#rubriques" class="primary-button">Explorer le resort →</a>
+            <img
+                src="https://commons.wikimedia.org/wiki/Special:FilePath/Disneyland_Castle_and_sky.jpg?width=1200"
+                alt="Château de Disneyland Paris">
+
+            <div class="destination-content">
+                <span class="category">DESTINATION À L'HONNEUR</span>
+                <h3>Disneyland Paris</h3>
+                <p>
+                    Attractions, hôtels, restaurants, spectacles,
+                    actualités et informations pratiques :
+                    explorez les différentes facettes du resort.
+                </p>
+                <a href="#rubriques" class="primary-button">Explorer le resort →</a>
+            </div>
         </div>
 
     </div>
@@ -474,7 +484,7 @@ footer .logo {
     <div class="section-heading">
         <div>
             <h2>Explorez nos rubriques</h2>
-            <p>Toutes les facettes des parcs à thèmes.</p>
+            <p>Toutes les facettes de Disneyland Paris.</p>
         </div>
     </div>
 
@@ -507,7 +517,7 @@ footer .logo {
         <article class="category-card">
             <div class="icon">📰</div>
             <h3>Actualités</h3>
-            <p>Les dernières informations des parcs.</p>
+            <p>Les dernières informations du resort.</p>
         </article>
 
         <article class="category-card">
@@ -519,7 +529,7 @@ footer .logo {
         <article class="category-card">
             <div class="icon">🛍️</div>
             <h3>Boutiques</h3>
-            <p>Shopping et produits disponibles dans les parcs.</p>
+            <p>Shopping et produits disponibles dans le parc.</p>
         </article>
 
         <article class="category-card">
@@ -536,11 +546,11 @@ footer .logo {
         <h2>Bienvenue chez Parkora</h2>
         <p>
             Parkora est un média indépendant consacré à l'univers
-            des parcs à thèmes. Notre ambition est de partager
-            des actualités, des informations, des découvertes
-            et des guides avec tous les passionnés.
-            Notre aventure commence avec Disneyland Paris,
-            avant de s'ouvrir progressivement à d'autres destinations.
+            des parcs à thèmes. Notre aventure commence avec
+            Disneyland Paris, avec l'envie de partager des actualités,
+            des découvertes et des guides avec tous les passionnés.
+            Parkora n'est ni affilié, ni sponsorisé, ni approuvé
+            par The Walt Disney Company ou Disneyland Paris.
         </p>
     </div>
 </section>
@@ -558,17 +568,19 @@ footer .logo {
             <p><strong>Navigation</strong></p>
             <p><a href="index.html">Accueil</a></p>
             <p><a href="#actualites">Actualités</a></p>
-            <p><a href="#destinations">Destinations</a></p>
+            <p><a href="#destinations">Disneyland Paris</a></p>
             <p><a href="#rubriques">Rubriques</a></p>
         </div>
     </div>
 
     <div class="footer-bottom">
         <p>© 2026 Parkora – Tous droits réservés.</p>
-        <p>Parkora est un média indépendant et n'est affilié à aucun exploitant de parc.</p>
+        <p>
+            Média indépendant et non officiel.
+            Les marques citées appartiennent à leurs propriétaires respectifs.
+        </p>
     </div>
 </footer>
 
 </body>
 </html>
-
