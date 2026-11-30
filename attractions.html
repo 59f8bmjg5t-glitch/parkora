@@ -5,8 +5,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Les attractions – Parkora</title>
-<meta name="description" content="Découvrez les attractions de Disneyland Paris avec Parkora.">
+<title>Les attractions | Parkora</title>
+<meta name="description" content="Découvrez les attractions du Parc Disneyland et de Disney Adventure World avec Parkora.">
 
 <style>
 :root {
@@ -24,6 +24,8 @@
     box-sizing: border-box;
 }
 
+html { scroll-behavior: smooth; }
+
 body {
     font-family: Arial, Helvetica, sans-serif;
     background: var(--light);
@@ -38,12 +40,12 @@ a {
 header {
     background: var(--navy);
     color: white;
-    padding: 20px 7%;
+    padding: 0 7%;
+    min-height: 82px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 20px;
+    gap: 25px;
 }
 
 .logo {
@@ -56,13 +58,13 @@ header {
 
 nav {
     display: flex;
-    flex-wrap: wrap;
-    gap: 22px;
+    gap: 25px;
+    align-items: center;
 }
 
 nav a {
-    color: #e2eaf5;
     font-size: 14px;
+    color: #e2eaf5;
 }
 
 nav a:hover { color: #75b8ed; }
@@ -70,13 +72,13 @@ nav a:hover { color: #75b8ed; }
 .hero {
     min-height: 390px;
     background:
-    linear-gradient(90deg, rgba(10,22,42,.78), rgba(10,22,42,.25)),
-    url("https://commons.wikimedia.org/wiki/Special:FilePath/Big_Thunder_Mountain_Disneyland_Paris.jpg?width=1600");
+        linear-gradient(90deg, rgba(10,22,42,.85), rgba(10,22,42,.25)),
+        url("https://commons.wikimedia.org/wiki/Special:FilePath/Disneyland_Paris_Frontierland_panorama.jpg?width=1800");
     background-size: cover;
     background-position: center;
     display: flex;
     align-items: center;
-    padding: 65px 9%;
+    padding: 60px 9%;
     color: white;
 }
 
@@ -93,32 +95,33 @@ nav a:hover { color: #75b8ed; }
     margin-bottom: 20px;
 }
 
-h1 {
+.hero h1 {
     font-size: clamp(36px, 5vw, 58px);
-    line-height: 1.12;
+    line-height: 1.1;
     margin-bottom: 18px;
 }
 
 .hero p {
-    font-size: 17px;
+    font-size: 16px;
     line-height: 1.7;
-    color: #edf1f6;
+    color: #edf2f8;
 }
 
 .container {
-    max-width: 1250px;
+    max-width: 1350px;
     margin: auto;
-    padding: 55px 25px;
+    padding: 60px 25px;
 }
 
 .intro {
-    max-width: 850px;
-    margin-bottom: 35px;
+    text-align: center;
+    max-width: 800px;
+    margin: auto;
 }
 
 .intro h2 {
     font-size: 29px;
-    margin-bottom: 12px;
+    margin-bottom: 15px;
 }
 
 .intro p {
@@ -126,70 +129,203 @@ h1 {
     line-height: 1.8;
 }
 
-.grid {
+.park-navigation {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+    margin-top: 35px;
 }
 
-.card {
-    background: var(--card);
-    border-radius: 10px;
-    overflow: hidden;
-    box-shadow: 0 5px 20px rgba(20,40,70,.06);
+.park-link {
+    background: var(--navy);
+    color: white;
+    border-radius: 12px;
+    padding: 30px;
     transition: .2s;
 }
 
-.card:hover { transform: translateY(-5px); }
+.park-link:hover {
+    transform: translateY(-4px);
+    background: #243d5b;
+}
 
-.card img {
+.park-link h3 {
+    font-size: 23px;
+    margin-bottom: 10px;
+}
+
+.park-link p {
+    color: #d3deeb;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.park-section {
+    padding: 15px 0 65px;
+}
+
+.park-title {
+    background: var(--navy);
+    color: white;
+    padding: 42px 30px;
+    border-radius: 12px;
+    margin-bottom: 35px;
+}
+
+.park-title h2 {
+    font-size: clamp(27px, 4vw, 39px);
+    margin-bottom: 12px;
+}
+
+.park-title p {
+    color: #d7e1ed;
+    line-height: 1.7;
+}
+
+.park-count {
+    display: inline-block;
+    margin-top: 17px;
+    background: var(--blue);
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.land-heading {
+    font-size: 23px;
+    margin: 35px 0 18px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #c9c4ba;
+}
+
+.attraction-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.attraction-card {
+    background: var(--card);
+    border-radius: 11px;
+    overflow: hidden;
+    box-shadow: 0 4px 18px rgba(20,40,70,.06);
+    transition: .2s;
+}
+
+.attraction-card:hover {
+    transform: translateY(-4px);
+}
+
+.photo-wrap {
+    height: 205px;
+    background: #d2d7dc;
+    position: relative;
+    overflow: hidden;
+}
+
+.photo-wrap img {
     width: 100%;
-    height: 210px;
+    height: 100%;
     object-fit: cover;
     display: block;
 }
 
-.card-content { padding: 22px; }
-
-.category {
-    color: var(--blue);
-    font-size: 11px;
-    font-weight: bold;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-}
-
-.card h3 {
-    font-size: 20px;
-    margin: 12px 0;
-}
-
-.card p {
-    color: var(--muted);
-    font-size: 14px;
-    line-height: 1.7;
-}
-
-.info {
-    margin-top: 15px;
-    padding-top: 14px;
-    border-top: 1px solid #ded9cf;
+.photo-placeholder {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 10px;
     color: #526174;
-    font-size: 12px;
+    text-align: center;
+    padding: 20px;
+    background: linear-gradient(135deg, #dce4eb, #c8d2dc);
 }
 
-.back {
-    display: inline-block;
-    margin-top: 30px;
-    color: var(--blue);
-    font-weight: bold;
+.photo-placeholder span {
+    font-size: 35px;
+}
+
+.photo-credit {
+    min-height: 31px;
+    padding: 7px 12px;
+    background: #e9e5dd;
+    font-size: 10px;
+    color: #526174;
+    line-height: 1.5;
+}
+
+.photo-credit a {
+    text-decoration: underline;
+    color: #28679f;
+}
+
+.attraction-content {
+    padding: 20px;
+}
+
+.attraction-content h4 {
+    font-size: 18px;
+    line-height: 1.4;
+    margin-bottom: 12px;
+}
+
+.attraction-content p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.attraction-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 15px;
+}
+
+.info-tag {
+    background: #e2e9ef;
+    color: #34516d;
+    font-size: 11px;
+    padding: 6px 9px;
+    border-radius: 4px;
+}
+
+.status-closed {
+    background: #f5dddd;
+    color: #8b3030;
+}
+
+.loading {
+    text-align: center;
+    color: var(--muted);
+    padding: 25px;
+    font-size: 13px;
+}
+
+.legal-note {
+    background: #dce4e8;
+    padding: 25px;
+    border-radius: 10px;
+    color: #43566a;
+    font-size: 13px;
+    line-height: 1.8;
+    margin-top: 20px;
 }
 
 footer {
     background: var(--navy);
     color: white;
-    padding: 35px 7%;
-    text-align: center;
+    padding: 40px 7%;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 25px;
 }
 
 footer p {
@@ -198,14 +334,43 @@ footer p {
     line-height: 1.8;
 }
 
-@media(max-width: 850px) {
-    .grid { grid-template-columns: repeat(2, 1fr); }
+.footer-bottom {
+    border-top: 1px solid #43536a;
+    padding-top: 20px;
+    margin-top: 25px;
+    text-align: center;
 }
 
-@media(max-width: 550px) {
-    .grid { grid-template-columns: 1fr; }
-    header { justify-content: center; }
-    nav { justify-content: center; }
+@media(max-width: 900px) {
+    .attraction-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 600px) {
+    header {
+        flex-direction: column;
+        padding: 20px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .park-navigation {
+        grid-template-columns: 1fr;
+    }
+
+    .attraction-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        min-height: 330px;
+        padding: 45px 7%;
+    }
 }
 </style>
 </head>
@@ -219,7 +384,7 @@ footer p {
         <a href="index.html">Accueil</a>
         <a href="index.html#actualites">Actualités</a>
         <a href="index.html#destinations">Disneyland Paris</a>
-        <a href="attractions.html">Attractions</a>
+        <a href="index.html#rubriques">Rubriques</a>
     </nav>
 </header>
 
@@ -227,127 +392,593 @@ footer p {
 
 <section class="hero">
     <div class="hero-content">
-        <span class="tag">DÉCOUVRIR DISNEYLAND PARIS</span>
-        <h1>Des aventures à chaque détour.</h1>
+        <span class="tag">GUIDE DES ATTRACTIONS</span>
+        <h1>À chaque parc son aventure.</h1>
         <p>
-            Des sensations fortes aux aventures en famille,
-            explorez les attractions qui font la richesse
-            du parc Disneyland.
+            Des grands frissons aux aventures familiales,
+            découvrez les attractions des deux parcs
+            de Disneyland Paris.
         </p>
     </div>
 </section>
 
 <section class="container">
-
     <div class="intro">
-        <h2>Les attractions de Disneyland Paris</h2>
+        <h2>Explorez les deux parcs</h2>
         <p>
-            Embarquez pour un voyage au cœur des différents univers
-            du parc. Retrouvez ici une sélection d'attractions
-            emblématiques, leurs histoires et leurs expériences.
+            Retrouvez les attractions du Parc Disneyland et de
+            Disney Adventure World, classées par univers.
+            Les informations sont indicatives et peuvent évoluer.
         </p>
     </div>
 
-    <div class="grid">
+    <div class="park-navigation">
+        <a href="#parc-disneyland" class="park-link">
+            <h3>🏰 Parc Disneyland</h3>
+            <p>Fantasyland, Adventureland, Frontierland,
+            Discoveryland et Main Street, U.S.A.</p>
+        </a>
 
-        <article class="card">
-            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Big_Thunder_Mountain_Disneyland_Paris.jpg?width=900"
-                 alt="Big Thunder Mountain">
-            <div class="card-content">
-                <span class="category">Westernland</span>
-                <h3>Big Thunder Mountain</h3>
-                <p>
-                    Montez à bord d'un train lancé à travers
-                    les paysages du Far West.
-                </p>
-                <div class="info">Type : montagnes russes</div>
-            </div>
-        </article>
+        <a href="#adventure-world" class="park-link">
+            <h3>🌍 Disney Adventure World</h3>
+            <p>Worlds of Pixar, Avengers Campus,
+            World of Frozen et Adventure Way.</p>
+        </a>
+    </div>
+</section>
 
-        <article class="card">
-            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Phantom_Manor_Disneyland_Paris.jpg?width=900"
-                 alt="Phantom Manor">
-            <div class="card-content">
-                <span class="category">Frontierland</span>
-                <h3>Phantom Manor</h3>
-                <p>
-                    Découvrez les mystères d'un mystérieux manoir
-                    et de son histoire.
-                </p>
-                <div class="info">Type : parcours scénique</div>
-            </div>
-        </article>
+<section class="container park-section" id="parc-disneyland">
 
-        <article class="card">
-            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Pirates_of_the_Caribbean_Disneyland_Paris.jpg?width=900"
-                 alt="Pirates of the Caribbean">
-            <div class="card-content">
-                <span class="category">Adventureland</span>
-                <h3>Pirates of the Caribbean</h3>
-                <p>
-                    Partez pour une aventure au milieu
-                    des pirates et de leurs trésors.
-                </p>
-                <div class="info">Type : croisière scénique</div>
-            </div>
-        </article>
-
-        <article class="card">
-            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Star_Wars_Hyperspace_Mountain_Disneyland_Paris.jpg?width=900"
-                 alt="Star Wars Hyperspace Mountain">
-            <div class="card-content">
-                <span class="category">Discoveryland</span>
-                <h3>Star Wars Hyperspace Mountain</h3>
-                <p>
-                    Prenez part à une aventure intergalactique
-                    pleine de sensations.
-                </p>
-                <div class="info">Type : montagnes russes</div>
-            </div>
-        </article>
-
-        <article class="card">
-            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Peter_Pan's_Flight_Disneyland_Paris.jpg?width=900"
-                 alt="Peter Pan's Flight">
-            <div class="card-content">
-                <span class="category">Fantasyland</span>
-                <h3>Peter Pan's Flight</h3>
-                <p>
-                    Envolez-vous au-dessus de Londres
-                    et rejoignez le Pays Imaginaire.
-                </p>
-                <div class="info">Type : parcours scénique</div>
-            </div>
-        </article>
-
-        <article class="card">
-            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/It's_a_Small_World_Disneyland_Paris.jpg?width=900"
-                 alt="it's a small world">
-            <div class="card-content">
-                <span class="category">Fantasyland</span>
-                <h3>it's a small world</h3>
-                <p>
-                    Découvrez une croisière musicale
-                    à travers différentes cultures du monde.
-                </p>
-                <div class="info">Type : croisière familiale</div>
-            </div>
-        </article>
-
+    <div class="park-title">
+        <h2>🏰 Parc Disneyland</h2>
+        <p>
+            Le parc historique de Disneyland Paris, ouvert en 1992,
+            composé de cinq lands immersifs.
+        </p>
+        <span class="park-count">36 attractions répertoriées</span>
     </div>
 
-    <a class="back" href="index.html">← Retour à l'accueil de Parkora</a>
+    <div id="disneyland-grid"></div>
 
+</section>
+
+<section class="container park-section" id="adventure-world">
+
+    <div class="park-title">
+        <h2>🌍 Disney Adventure World</h2>
+        <p>
+            Un parc consacré aux histoires et aux univers du cinéma,
+            de Pixar, de Marvel et de La Reine des Neiges.
+        </p>
+        <span class="park-count">14 attractions répertoriées</span>
+    </div>
+
+    <div id="adventure-grid"></div>
+
+</section>
+
+<section class="container">
+    <div class="legal-note">
+        <strong>À propos des photographies</strong><br>
+        Les photographies sont recherchées automatiquement sur Wikimedia
+        Commons. Parkora privilégie les fichiers sous licence CC0,
+        Creative Commons Attribution (CC BY) et Attribution-Partage
+        dans les mêmes conditions (CC BY-SA). Les crédits et les liens
+        vers les licences sont affichés lorsqu'une image est trouvée.
+        Les images restent hébergées par leurs sources respectives.
+        Une image peut ne pas être disponible si aucune photographie
+        appropriée sous licence acceptée n'est trouvée.
+        <br><br>
+        Parkora est un média indépendant et non officiel,
+        non affilié à Disneyland Paris ou The Walt Disney Company.
+    </div>
 </section>
 
 </main>
 
 <footer>
-    <p><strong>PARKORA</strong></p>
-    <p>Un média indépendant consacré à l'univers des parcs à thèmes.</p>
-    <p>Parkora n'est ni affilié ni sponsorisé par Disneyland Paris.</p>
-    <p>© 2026 Parkora</p>
+    <div class="footer-content">
+        <div>
+            <div class="logo">PARK<span>ORA</span></div>
+            <p>Le monde des parcs à thèmes, au cœur de l'actualité.</p>
+        </div>
+
+        <div>
+            <p><strong>Navigation</strong></p>
+            <p><a href="index.html">Accueil</a></p>
+            <p><a href="#parc-disneyland">Parc Disneyland</a></p>
+            <p><a href="#adventure-world">Disney Adventure World</a></p>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 Parkora – Tous droits réservés.</p>
+        <p>Média indépendant et non officiel.</p>
+    </div>
 </footer>
+
+<script>
+const disneyland = [
+    {
+        name: "it's a small world",
+        land: "Fantasyland",
+        height: "Aucune restriction",
+        search: "it's a small world Disneyland Paris"
+    },
+    {
+        name: "Adventure Isle",
+        land: "Adventureland",
+        height: "Aucune restriction",
+        search: "Adventure Isle Disneyland Paris"
+    },
+    {
+        name: "Alice's Curious Labyrinth",
+        land: "Fantasyland",
+        height: "Aucune restriction",
+        search: "Alice Curious Labyrinth Disneyland Paris"
+    },
+    {
+        name: "Autopia",
+        land: "Discoveryland",
+        height: "81 cm minimum",
+        search: "Autopia Disneyland Paris"
+    },
+    {
+        name: "Big Thunder Mountain",
+        land: "Frontierland",
+        height: "1,02 m minimum",
+        search: "Big Thunder Mountain Disneyland Paris"
+    },
+    {
+        name: "Blanche-Neige et les Sept Nains",
+        land: "Fantasyland",
+        height: "Aucune restriction",
+        search: "Snow White Disneyland Paris attraction"
+    },
+    {
+        name: "Buzz Lightyear Laser Blast",
+        land: "Discoveryland",
+        height: "Aucune restriction",
+        search: "Buzz Lightyear Laser Blast Disneyland Paris"
+    },
+    {
+        name: "Casey Jr. – le Petit Train du Cirque",
+        land: "Fantasyland",
+        height: "Aucune restriction",
+        search: "Casey Jr Disneyland Paris"
+    },
+    {
+        name: "Discovery Arcade",
+        land: "Main Street, U.S.A.",
+        height: "Aucune restriction",
+        search: "Discovery Arcade Disneyland Paris"
+    },
+    {
+        name: "Disneyland Railroad Main Street Station",
+        land: "Main Street, U.S.A.",
+        height: "Aucune restriction",
+        search: "Disneyland Railroad Main Street Station Paris"
+    },
+    {
+        name: "Dumbo the Flying Elephant",
+        land: "Fantasyland",
+        height: "Aucune restriction",
+        search: "Dumbo Disneyland Paris"
+    },
+    {
+        name: "Frontierland Playground",
+        land: "Frontierland",
+        height: "Aucune restriction",
+        search: "Frontierland Playground Disneyland Paris"
+    },
+    {
+        name: "Horse-Drawn Streetcars",
+        land: "Main Street, U.S.A.",
+        height: "Aucune restriction",
+        search: "Horse Drawn Streetcars Disneyland Paris"
+    },
+    {
+        name: "Indiana Jones et le Temple du Péril",
+        land: "Adventureland",
+        height: "1,40 m minimum",
+        search: "Indiana Jones Temple Peril Disneyland Paris"
+    },
+    {
+        name: "La Cabane des Robinson",
+        land: "Adventureland",
+        height: "Aucune restriction",
+        search: "La Cabane des Robinson Disneyland Paris"
+    },
+    {
+        name: "La Galerie de la Belle au Bois Dormant",
+        land: "Fantasyland",
+        height: "Aucune restriction",
+        search: "Sleeping Beauty Gallery Disneyland Paris"
+    },
+    {
+        name: "La Plage des Pirates",
+        land: "Adventureland",
+        height: "Aucune restriction",
+        search: "Pirates Beach Disneyland Paris"
+    },
+    {
+        name: "La Tanière du Dragon",
+        land: "Fantasyland",
+        height: "Aucune restriction",
+        search: "Dragon Sleeping Beauty Castle Disneyland Paris"
+    },
+    {
+        name: "Le Carrousel de Lancelot",
+        land: "Fantasyland",
+        height: "Aucune restriction",
+        search: "Lancelot Carousel Disneyland Paris"
+    },
+    {
+        name: "Le Château de la Belle au Bois Dormant",
+        land: "Fantasyland",
+        height: "Aucune restriction",
+        search: "Sleeping Beauty Castle Disneyland Paris"
+    },
+    {
+        name: "Le Passage Enchanté d'Aladdin",
+        land: "Adventureland",
+        height: "Aucune restriction",
+        search: "Passage Enchante Aladdin Disneyland Paris"
+    },
+    {
+        name: "Le Pays des Contes de Fées",
+        land: "Fantasyland",
+        height: "Aucune restriction",
+        search: "Pays des Contes de Fees Disneyland Paris"
+    },
+    {
+        name: "Les Mystères du Nautilus",
+        land: "Discoveryland",
+        height: "Aucune restriction",
+        search: "Les Mysteres du Nautilus Disneyland Paris"
+    },
+    {
+        name: "Les Voyages de Pinocchio",
+        land: "Fantasyland",
+        height: "Aucune restriction",
+        search: "Pinocchio Disneyland Paris attraction"
+    },
+    {
+        name: "Liberty Arcade",
+        land: "Main Street, U.S.A.",
+        height: "Aucune restriction",
+        search: "Liberty Arcade Disneyland Paris"
+    },
+    {
+        name: "Mad Hatter's Tea Cups",
+        land: "Fantasyland",
+        height: "Aucune restriction",
+        search: "Mad Hatter Tea Cups Disneyland Paris"
+    },
+    {
+        name: "Main Street Vehicles",
+        land: "Main Street, U.S.A.",
+        height: "Aucune restriction",
+        search: "Main Street Vehicles Disneyland Paris"
+    },
+    {
+        name: "Orbitron",
+        land: "Discoveryland",
+        height: "Aucune restriction",
+        search: "Orbitron Disneyland Paris"
+    },
+    {
+        name: "Peter Pan's Flight",
+        land: "Fantasyland",
+        height: "Aucune restriction",
+        search: "Peter Pan Flight Disneyland Paris"
+    },
+    {
+        name: "Phantom Manor",
+        land: "Frontierland",
+        height: "Aucune restriction",
+        search: "Phantom Manor Disneyland Paris"
+    },
+    {
+        name: "Pirates of the Caribbean",
+        land: "Adventureland",
+        height: "Aucune restriction",
+        search: "Pirates Caribbean Disneyland Paris"
+    },
+    {
+        name: "Rustler Roundup Shootin' Gallery",
+        land: "Frontierland",
+        height: "Aucune restriction",
+        search: "Rustler Roundup Shooting Gallery Disneyland Paris"
+    },
+    {
+        name: "Star Tours : L'Aventure Continue",
+        land: "Discoveryland",
+        height: "1,02 m minimum",
+        search: "Star Tours Disneyland Paris"
+    },
+    {
+        name: "Star Wars Hyperspace Mountain",
+        land: "Discoveryland",
+        height: "1,20 m minimum",
+        search: "Hyperspace Mountain Disneyland Paris"
+    },
+    {
+        name: "Thunder Mesa Riverboat Landing",
+        land: "Frontierland",
+        height: "Aucune restriction",
+        search: "Thunder Mesa Riverboat Landing Disneyland Paris"
+    },
+    {
+        name: "Le Galion des Pirates",
+        land: "Adventureland",
+        height: "Aucune restriction",
+        closed: true,
+        search: "Pirate Galleon Disneyland Paris"
+    }
+];
+
+const adventureWorld = [
+    {
+        name: "Avengers Assemble: Flight Force",
+        land: "Avengers Campus",
+        height: "1,20 m minimum",
+        search: "Avengers Assemble Flight Force Disneyland Paris"
+    },
+    {
+        name: "Cars Quatre Roues Rallye",
+        land: "Worlds of Pixar",
+        height: "Aucune restriction",
+        search: "Cars Quatre Roues Rallye Disneyland Paris"
+    },
+    {
+        name: "Cars ROAD TRIP",
+        land: "Worlds of Pixar",
+        height: "Aucune restriction",
+        search: "Cars Road Trip Disneyland Paris"
+    },
+    {
+        name: "Frozen Ever After",
+        land: "World of Frozen",
+        height: "Aucune restriction",
+        search: "Frozen Ever After Disneyland Paris"
+    },
+    {
+        name: "Les Tapis Volants – Flying Carpets Over Agrabah",
+        land: "World Premiere Plaza",
+        height: "Aucune restriction",
+        search: "Flying Carpets Agrabah Disneyland Paris"
+    },
+    {
+        name: "RC Racer",
+        land: "Worlds of Pixar",
+        height: "1,20 m minimum",
+        search: "RC Racer Disneyland Paris"
+    },
+    {
+        name: "Raiponce Tangled Spin",
+        land: "Adventure Way",
+        height: "Aucune restriction",
+        search: "Rapunzel Tangled Spin Disneyland Paris"
+    },
+    {
+        name: "Ratatouille : L'Aventure Totalement Toquée de Rémy",
+        land: "Worlds of Pixar",
+        height: "Aucune restriction",
+        search: "Ratatouille Disneyland Paris attraction"
+    },
+    {
+        name: "Slinky Dog Zigzag Spin",
+        land: "Worlds of Pixar",
+        height: "Aucune restriction",
+        search: "Slinky Dog Zigzag Spin Disneyland Paris"
+    },
+    {
+        name: "Spider-Man W.E.B. Adventure",
+        land: "Avengers Campus",
+        height: "Aucune restriction",
+        search: "Spider Man WEB Adventure Disneyland Paris"
+    },
+    {
+        name: "The Twilight Zone Tower of Terror",
+        land: "World Premiere Plaza",
+        height: "1,02 m minimum",
+        search: "Tower of Terror Disneyland Paris"
+    },
+    {
+        name: "Toy Soldiers Parachute Drop",
+        land: "Worlds of Pixar",
+        height: "81 cm minimum",
+        search: "Toy Soldiers Parachute Drop Disneyland Paris"
+    },
+    {
+        name: "World Premiere",
+        land: "World Premiere Plaza",
+        height: "Aucune restriction",
+        search: "World Premiere Plaza Disneyland Paris"
+    },
+    {
+        name: "Crush's Coaster",
+        land: "Worlds of Pixar",
+        height: "1,07 m minimum",
+        closed: true,
+        search: "Crush Coaster Disneyland Paris"
+    }
+];
+
+function createCard(item) {
+    const card = document.createElement("article");
+    card.className = "attraction-card";
+
+    const photo = document.createElement("div");
+    photo.className = "photo-wrap";
+    photo.innerHTML = `
+        <div class="photo-placeholder">
+            <span>🎢</span>
+            <strong>Recherche de la photographie...</strong>
+        </div>
+    `;
+
+    const credit = document.createElement("div");
+    credit.className = "photo-credit";
+    credit.textContent = "Recherche d'une image sous licence libre...";
+
+    const content = document.createElement("div");
+    content.className = "attraction-content";
+
+    const status = item.closed
+        ? '<span class="info-tag status-closed">Fermée selon la liste officielle</span>'
+        : '<span class="info-tag">Répertoriée par Disneyland Paris</span>';
+
+    content.innerHTML = `
+        <h4>${item.name}</h4>
+        <p>Univers : ${item.land}</p>
+        <div class="attraction-info">
+            <span class="info-tag">${item.height}</span>
+            ${status}
+        </div>
+    `;
+
+    card.append(photo, credit, content);
+
+    loadCommonsPhoto(item, photo, credit);
+
+    return card;
+}
+
+function isAcceptedLicense(metadata) {
+    if (!metadata || !metadata.UsageTerms || !metadata.LicenseShortName) {
+        return false;
+    }
+
+    const license = metadata.LicenseShortName.value.toLowerCase();
+    const terms = metadata.UsageTerms.value.toLowerCase();
+
+    return (
+        license.includes("cc0") ||
+        license.includes("cc by") ||
+        license.includes("cc-by") ||
+        license.includes("public domain") ||
+        terms.includes("creative commons attribution") ||
+        terms.includes("creative commons zero")
+    );
+}
+
+async function loadCommonsPhoto(item, photo, credit) {
+    const query = encodeURIComponent(item.search);
+
+    const api =
+        "https://commons.wikimedia.org/w/api.php" +
+        "?action=query" +
+        "&generator=search" +
+        "&gsrsearch=" + query +
+        "&gsrnamespace=6" +
+        "&gsrlimit=8" +
+        "&prop=imageinfo" +
+        "&iiprop=url|extmetadata" +
+        "&iiurlwidth=750" +
+        "&format=json" +
+        "&origin=*";
+
+    try {
+        const response = await fetch(api);
+        if (!response.ok) throw new Error("Erreur réseau");
+
+        const data = await response.json();
+        const pages = Object.values(data.query?.pages || {});
+
+        const candidate = pages.find(page => {
+            const info = page.imageinfo?.[0];
+            return info && isAcceptedLicense(info.extmetadata);
+        });
+
+        if (!candidate) {
+            photo.innerHTML = `
+                <div class="photo-placeholder">
+                    <span>📷</span>
+                    <strong>Aucune photo libre trouvée</strong>
+                </div>
+            `;
+            credit.textContent = "Aucune photographie adaptée sous licence acceptée n'a été trouvée.";
+            return;
+        }
+
+        const info = candidate.imageinfo[0];
+        const metadata = info.extmetadata;
+        const image = document.createElement("img");
+
+        image.src = info.thumburl || info.url;
+        image.alt = item.name + " à Disneyland Paris";
+        image.loading = "lazy";
+
+        image.onerror = () => {
+            photo.innerHTML = `
+                <div class="photo-placeholder">
+                    <span>📷</span>
+                    <strong>Photographie indisponible</strong>
+                </div>
+            `;
+        };
+
+        photo.innerHTML = "";
+        photo.appendChild(image);
+
+        const author = metadata.Artist?.value
+            ? metadata.Artist.value.replace(/<[^>]*>/g, "")
+            : "Auteur indiqué sur Wikimedia Commons";
+
+        const license = metadata.LicenseShortName?.value || "Licence libre";
+        const filePage = info.descriptionurl;
+
+        credit.innerHTML = "";
+
+        const authorText = document.createTextNode(
+            "Photo : " + author + " · " + license + " · "
+        );
+
+        const link = document.createElement("a");
+        link.href = filePage;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = "Source et licence";
+
+        credit.append(authorText, link);
+
+    } catch (error) {
+        photo.innerHTML = `
+            <div class="photo-placeholder">
+                <span>🌐</span>
+                <strong>Image momentanément indisponible</strong>
+            </div>
+        `;
+        credit.textContent = "La recherche d'image n'a pas abouti. Réessayez plus tard.";
+    }
+}
+
+function renderAttractions(items, containerId) {
+    const container = document.getElementById(containerId);
+    const lands = [...new Set(items.map(item => item.land))];
+
+    lands.forEach(land => {
+        const heading = document.createElement("h3");
+        heading.className = "land-heading";
+        heading.textContent = land;
+        container.appendChild(heading);
+
+        const grid = document.createElement("div");
+        grid.className = "attraction-grid";
+
+        items
+            .filter(item => item.land === land)
+            .forEach(item => grid.appendChild(createCard(item)));
+
+        container.appendChild(grid);
+    });
+}
+
+renderAttractions(disneyland, "disneyland-grid");
+renderAttractions(adventureWorld, "adventure-grid");
+</script>
 
 </body>
 </html>
